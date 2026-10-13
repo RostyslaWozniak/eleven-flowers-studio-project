@@ -23,6 +23,7 @@ export const orderRouter = createTRPCRouter({
           deliveryDetails: {
             select: {
               deliveryDate: true,
+              method: true,
             },
           },
         },

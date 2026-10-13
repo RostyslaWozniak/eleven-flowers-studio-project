@@ -2,9 +2,11 @@ import { IS_TEST_PROJECT } from "@/components/environment-banner";
 import { env } from "@/env";
 import { sendMessageAction } from "@/features/telegram/actions/send-message.action";
 import { sendTelegramMessage } from "@/features/telegram/lib/helpers";
+import { ORDER_METHODS } from "@/lib/utils/delivery";
 import { api } from "@/trpc/server";
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 export async function GET() {
   try {
@@ -20,6 +22,7 @@ export async function GET() {
       return NextResponse.json({ orders: 0, ok: true });
     }
 
+    // FILTER DELIVERY SUCCESS ORDERS
     const successOrders = orders.filter(
       (order) => order.paymentStatus === "SUCCESS",
     );
@@ -31,6 +34,20 @@ export async function GET() {
 
       await sendMessageAction(message);
     }
+    // FILTER PICKUP ORDERS
+    const paidOnDeliveryOrders = orders.filter(
+      (order) =>
+        order.paymentStatus === "PAID_ON_DELIVERY" &&
+        order.deliveryDetails?.method === z.enum(ORDER_METHODS).Enum.pickup,
+    );
+    if (paidOnDeliveryOrders.length > 0) {
+      const message = `
+  Today you have ${successOrders.length} ${successOrders.length === 1 ? "pickup" : "pickups"}.\n
+  Check all orders here <u>${env.NEXT_PUBLIC_SERVER_URL}/dashboard/orders?filter=today</u>`;
+
+      await sendMessageAction(message);
+    }
+
     return NextResponse.json({ orders: 0, ok: true });
   } catch (err) {
     console.error("CRON ERROR:", err);

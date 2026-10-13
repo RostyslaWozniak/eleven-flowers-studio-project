@@ -64,6 +64,7 @@ export class StripeService {
           orderId,
           locale,
         },
+        // allow_promotion_codes: true,
       },
       {
         idempotencyKey: orderId,
