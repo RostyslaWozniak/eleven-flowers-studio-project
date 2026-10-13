@@ -42,7 +42,7 @@ export async function GET() {
     );
     if (paidOnDeliveryOrders.length > 0) {
       const message = `
-  Today you have ${successOrders.length} ${successOrders.length === 1 ? "pickup" : "pickups"}.\n
+  Today you have ${paidOnDeliveryOrders.length} ${paidOnDeliveryOrders.length === 1 ? "pickup" : "pickups"}.\n
   Check all orders here <u>${env.NEXT_PUBLIC_SERVER_URL}/dashboard/orders?filter=today</u>`;
 
       await sendMessageAction(message);
