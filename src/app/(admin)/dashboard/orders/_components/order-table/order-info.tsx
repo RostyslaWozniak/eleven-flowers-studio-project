@@ -5,6 +5,7 @@ import {
   Banknote,
   CalendarIcon,
   ClipboardList,
+  ExternalLinkIcon,
   Package,
   ShoppingBag,
   User,
@@ -21,6 +22,7 @@ import {
 } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
+import { Link as IntelLink } from "@/i18n/routing";
 import { env } from "@/env";
 import type { OrderAdminDTO } from "@/server/modules/admin/order-admin/order-admin.types";
 
@@ -108,14 +110,28 @@ export function OrderInfo({ order }: OrderInfoProps) {
                   <TableHead>Product</TableHead>
                   <TableHead>Size</TableHead>
                   <TableHead>Quantity</TableHead>
+                  <TableHead></TableHead>
+                  <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {order.orderItems.map((item, index) => (
-                  <TableRow key={index}>
-                    <TableCell>{item.productName}</TableCell>
+                  <TableRow key={index} className="relative">
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        {item.productName}{" "}
+                        <ExternalLinkIcon aria-hidden="true" size={16} />
+                      </div>
+                    </TableCell>
                     <TableCell>{item.size}</TableCell>
                     <TableCell>{item.quantity}</TableCell>
+                    <TableCell>
+                      <IntelLink
+                        className="absolute inset-0"
+                        href={`/collections/${item.product.collection?.slug}/${item.slug}`}
+                        target="_blank"
+                      />
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

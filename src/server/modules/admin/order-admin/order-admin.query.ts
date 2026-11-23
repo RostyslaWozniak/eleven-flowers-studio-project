@@ -14,6 +14,16 @@ export class OrderAdminQueries {
           productName: true,
           size: true,
           quantity: true,
+          slug: true,
+          product: {
+            select: {
+              collection: {
+                select: {
+                  slug: true,
+                },
+              },
+            },
+          },
         },
       },
       address: {
