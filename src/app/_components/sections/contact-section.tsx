@@ -68,7 +68,7 @@ export function ContactSection({ className }: { className?: string }) {
                         href={href}
                         className="flex items-center gap-5"
                       >
-                        <div className="h-14 w-14 rounded-full bg-primary p-3 md:h-16 md:w-16">
+                        <div className="h-14 w-14 rounded-full bg-primary p-3.5 md:h-16 md:w-16">
                           <Icon className="h-full w-full stroke-[1.5] text-background" />
                         </div>
                         <div>

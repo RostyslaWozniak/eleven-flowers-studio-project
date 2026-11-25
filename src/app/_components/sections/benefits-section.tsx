@@ -59,7 +59,7 @@ export function BenefitsSection() {
             key={i}
             className="flex max-w-sm flex-col items-center gap-2 text-center md:gap-4"
           >
-            <div className="h-14 w-14 rounded-full bg-primary p-2.5 md:h-16 md:w-16">
+            <div className="h-14 w-14 rounded-full bg-primary p-3 md:h-16 md:w-16">
               <Icon className="h-full w-full stroke-[1.5] text-background" />
             </div>
             <div>
@@ -78,7 +78,7 @@ export function BenefitsSection() {
             key={i}
             className="flex max-w-sm flex-col items-center gap-2 text-center md:gap-4"
           >
-            <div className="h-14 w-14 rounded-full bg-primary p-2.5 md:h-16 md:w-16">
+            <div className="h-14 w-14 rounded-full bg-primary p-3 md:h-16 md:w-16">
               <Icon className="h-full w-full stroke-[1.5] text-background" />
             </div>
             <div>

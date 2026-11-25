@@ -10,8 +10,16 @@ import { MaxWidthWrapper } from "@/components/max-width-wrapper";
 import { SectionHeading } from "@/components/section-heading";
 import { ProductsView } from "@/features/products/components/products-view";
 import { getProducts } from "@/features/products/cache/get-products";
+import { ProductSchema } from "@/server/modules/product/product.schema";
 
 export const dynamic = "force-static";
+
+async function getProductSafe(slug: string) {
+  const parsed = ProductSchema.getProductBySlug.safeParse({ slug });
+  if (!parsed.success) return null;
+
+  return api.public.products.getBySlug(parsed.data); // ProductDTO | null
+}
 
 export async function generateMetadata({
   params,
@@ -23,7 +31,7 @@ export async function generateMetadata({
   const lang = validateLang(locale);
 
   const [product, notFoundTranslation, t] = await Promise.all([
-    api.public.products.getBySlug({ slug: productSlug }),
+    getProductSafe(productSlug),
     getTranslations("not_found"),
     getTranslations({
       locale: lang,
@@ -56,7 +64,7 @@ export default async function Page({
 
   const lang = validateLang(locale);
 
-  const product = await api.public.products.getBySlug({ slug: productSlug });
+  const product = await getProductSafe(productSlug);
 
   if (!product) {
     return <NotFoundSection />;
