@@ -1,12 +1,13 @@
-import { NotFoundSection } from "@/app/_components/sections/not-found-section";
 import { PagePagination } from "@/components/page-pagination";
 
 import { getProducts } from "@/features/products/cache/get-products";
 import { ProductCard } from "@/features/products/components/product-card";
 import { PRODUCTS_PER_PAGE } from "@/lib/constants/pagination";
 import { validateLang } from "@/lib/utils";
+import { productSort } from "@/server/modules/product/product.const";
 import type { ProductSort } from "@/server/modules/product/product.types";
 import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 export const dynamic = "force-static";
 
@@ -16,15 +17,8 @@ export default async function Page({
   params: Promise<{ locale: string; sort: ProductSort; page: string }>;
 }) {
   const { locale, sort, page } = await params;
-  if (
-    !(
-      sort == "new" ||
-      sort === "popular" ||
-      sort === "price-desc" ||
-      sort === "price-asc"
-    )
-  )
-    return <NotFoundSection />;
+
+  if (!productSort.includes(sort)) return notFound();
 
   const lang = validateLang(locale);
 

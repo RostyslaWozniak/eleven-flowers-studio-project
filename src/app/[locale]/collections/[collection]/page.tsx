@@ -13,6 +13,7 @@ import { PRODUCTS_PER_PAGE } from "@/lib/constants/pagination";
 import { getCollections } from "@/features/collections/cache/get-collections";
 import { getCollectionBySlug } from "@/features/collections/cache/get-collection-by-slug";
 import { getProducts } from "@/features/products/cache/get-products";
+import { notFound } from "next/navigation";
 
 export const dynamic = "force-static";
 
@@ -28,10 +29,7 @@ export async function generateMetadata({
     locale: lang,
     namespace: "collection_page",
   });
-  const notFoundTranslation = await getTranslations({
-    locale: lang,
-    namespace: "not_found",
-  });
+
   try {
     const collection = await getCollectionBySlug(lang, collectionSlug);
 
@@ -46,10 +44,7 @@ export async function generateMetadata({
       },
     };
   } catch {
-    return {
-      title: "404 " + notFoundTranslation("collection_not_found"),
-      description: notFoundTranslation("collection_not_found"),
-    };
+    return notFound();
   }
 }
 

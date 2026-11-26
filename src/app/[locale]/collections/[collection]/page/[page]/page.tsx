@@ -1,5 +1,4 @@
 import { ContactSection } from "@/app/_components/sections";
-import { NotFoundSection } from "@/app/_components/sections/not-found-section";
 import { getTranslations } from "next-intl/server";
 import { capitalizeString, validateLang } from "@/lib/utils";
 import { PagePagination } from "@/components/page-pagination";
@@ -13,6 +12,7 @@ import { ProductsView } from "@/features/products/components/products-view";
 import { PRODUCTS_PER_PAGE } from "@/lib/constants/pagination";
 import { getCollectionBySlug } from "@/features/collections/cache/get-collection-by-slug";
 import { getProducts } from "@/features/products/cache/get-products";
+import { notFound } from "next/navigation";
 
 export const dynamic = "force-static";
 
@@ -26,9 +26,6 @@ export async function generateMetadata({
 
   const t = await getTranslations({
     namespace: "collection_page",
-  });
-  const notFoundTranslation = await getTranslations({
-    namespace: "not_found",
   });
   try {
     const collection = await getCollectionBySlug(lang, collectionSlug);
@@ -44,10 +41,7 @@ export async function generateMetadata({
       },
     };
   } catch {
-    return {
-      title: "404 " + notFoundTranslation("collection_not_found"),
-      description: notFoundTranslation("collection_not_found"),
-    };
+    return notFound();
   }
 }
 
@@ -64,7 +58,7 @@ export default async function Page({
   const collection = collections.find((item) => item.slug === collectionSlug);
 
   if (!collection) {
-    return <NotFoundSection />;
+    return notFound();
   }
 
   const tCollections = await getTranslations("collection_page");
@@ -77,7 +71,7 @@ export default async function Page({
   });
 
   if (!products.length) {
-    return <NotFoundSection />;
+    return notFound();
   }
 
   return (

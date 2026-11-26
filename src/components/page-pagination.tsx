@@ -1,13 +1,11 @@
 "use client";
 
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import clsx from "clsx";
 import Link from "next/link";
 
-import { useParams } from "next/navigation";
-import { generatePagination } from "@/lib/utils";
+import { notFound, useParams } from "next/navigation";
+import { cn, generatePagination } from "@/lib/utils";
 import { usePathname } from "@/i18n/routing";
-import { NotFoundSection } from "@/app/_components/sections/not-found-section";
 import { useLocale } from "next-intl";
 
 export function PagePagination({
@@ -30,12 +28,7 @@ export function PagePagination({
 
   const allPages = generatePagination(currentPage, totalPages);
 
-  if (totalPages < currentPage)
-    return (
-      <div className="w-full">
-        <NotFoundSection />
-      </div>
-    );
+  if (totalPages < currentPage) return notFound();
 
   return (
     <div className="flex px-2.5">
@@ -86,7 +79,7 @@ function PaginationNumber({
   position?: "first" | "last" | "middle" | "single";
   isActive: boolean;
 }) {
-  const className = clsx(
+  const className = cn(
     "flex h-10 w-10 items-center justify-center text-sm border-b-2 border-white text-primary",
     {
       "z-10  border-b-primary font-bold": isActive,
@@ -113,7 +106,7 @@ function PaginationArrow({
   direction: "left" | "right";
   isDisabled?: boolean;
 }) {
-  const className = clsx(
+  const className = cn(
     "flex h-10 w-10 items-center justify-center rounded-full border",
     {
       "pointer-events-none text-gray-300 opacity-50": isDisabled,

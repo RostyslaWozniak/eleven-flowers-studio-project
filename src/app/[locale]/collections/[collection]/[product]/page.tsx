@@ -1,5 +1,4 @@
 import { ContactSection } from "@/app/_components/sections";
-import { NotFoundSection } from "@/app/_components/sections/not-found-section";
 import { capitalizeString, validateLang } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { api } from "@/trpc/server";
@@ -11,6 +10,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { ProductsView } from "@/features/products/components/products-view";
 import { getProducts } from "@/features/products/cache/get-products";
 import { ProductSchema } from "@/server/modules/product/product.schema";
+import { notFound } from "next/navigation";
 
 export const dynamic = "force-static";
 
@@ -30,9 +30,8 @@ export async function generateMetadata({
 
   const lang = validateLang(locale);
 
-  const [product, notFoundTranslation, t] = await Promise.all([
+  const [product, t] = await Promise.all([
     getProductSafe(productSlug),
-    getTranslations("not_found"),
     getTranslations({
       locale: lang,
       namespace: "collection_page",
@@ -40,10 +39,7 @@ export async function generateMetadata({
   ]);
 
   if (!product) {
-    return {
-      title: "404 " + notFoundTranslation("product_not_found"),
-      description: notFoundTranslation("product_not_found"),
-    };
+    return notFound();
   }
 
   return {
@@ -67,7 +63,7 @@ export default async function Page({
   const product = await getProductSafe(productSlug);
 
   if (!product) {
-    return <NotFoundSection />;
+    return notFound();
   }
 
   const [{ products: relatedProducts }, tProduct] = await Promise.all([

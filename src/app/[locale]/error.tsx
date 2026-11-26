@@ -1,11 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/routing";
 import { AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-export default function Error() {
+export default function ErrorPage({ reset }: { reset: () => void }) {
   const t = useTranslations("messages.error");
   return (
     <div className="flex min-h-[80vh] items-center justify-center p-4">
@@ -21,8 +20,8 @@ export default function Error() {
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
-          <Button variant="outline" asChild>
-            <Link href="/">{t("back_to_home")}</Link>
+          <Button variant="outline" onClick={reset}>
+            {t("back_to_home")}
           </Button>
         </div>
       </div>
