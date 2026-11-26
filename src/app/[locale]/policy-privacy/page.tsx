@@ -24,7 +24,7 @@ export default async function PrivacyPolicyPage({
           {t("policies", {
             date: "11.03.2025",
             business_name: "Eleven Flowers Studio",
-            business_email: "elevenflowerstudio@gmail.com",
+            business_email: "kontakt@eleven-studio.pl",
             business_address:
               "ul. Nocznickiego 25 lokal u12, 01-948 Warszawa, Polska",
           })}
