@@ -7,30 +7,32 @@ import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { useBusinessData } from "@/data/lib/use-business-data";
 
 export function ContactSection({ className }: { className?: string }) {
   const t = useTranslations("home.contact");
+  const businessData = useBusinessData();
   const contactData = [
     {
       id: 1,
       label: t("details.email"),
-      value: "elevenflowerstudio@gmail.com",
+      value: businessData.email.contact,
       icon: MailOpen,
-      href: "mailto:elevenflowerstudio@gmail.com",
+      href: `mailto:${businessData.email.contact}`,
       target: "_self",
     },
     {
       id: 2,
       label: t("details.phone"),
-      value: "+48 571 944 969 ",
+      value: businessData.phone,
       icon: PhoneCall,
-      href: "tel:+48571944969",
+      href: `tel:${businessData.phone.replaceAll(" ", "")}`,
       target: "_self",
     },
     {
       id: 3,
       label: t("details.address"),
-      value: "ul. Nocznickiego 25 lokal u12, 01-948 Warszawa",
+      value: `${businessData.address}, ${businessData.postalCode} ${businessData.city}`,
       icon: MapPin,
       href: "https://www.google.com/maps/place/Eleven+Flowers+Studio/@52.286502,20.927094,16z/data=!4m6!3m5!1s0x471ecb002f5e760f:0xc77633ae366395b3!8m2!3d52.2865016!4d20.9270936!16s%2Fg%2F11y9cxyws_?hl=en&entry=ttu&g_ep=EgoyMDI1MDMwMi4wIKXMDSoASAFQAw%3D%3D",
       target: "_blank",

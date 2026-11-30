@@ -320,6 +320,10 @@
       "button": "Wyślij",
       "description": "Zapisując się, zgadzasz się na otrzymywanie aktualizacji i akceptujesz naszą Politykę prywatności."
     },
+    "company_data": {
+      "title": "Dane firmowe",
+      "tax_id": "NIP"
+    },
     "links": "Przydatne linki",
     "socials": "Pozostań w kontakcie",
     "rights": "Wszelkie prawa zastrzeżone.",

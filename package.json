@@ -103,7 +103,9 @@
   "ct3aMetadata": {
     "initVersion": "7.38.1"
   },
-  "packageManager": "pnpm@9.14.4",
+    "engines": {
+    "pnpm": ">=10"
+  },
   "prisma": {
     "seed": "node prisma/seed.js"
   }

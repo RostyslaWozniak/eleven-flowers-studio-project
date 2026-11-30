@@ -320,6 +320,10 @@
       "button": "Submit",
       "description": "By signing up, you agree to receive updates and accept our Privacy Policy."
     },
+    "company_data": {
+      "title": "Company details",
+      "tax_id": "Tax ID (NIP)"
+    },
     "links": "Useful Links",
     "socials": "Stay Connected",
     "rights": "All rights reserved.",
