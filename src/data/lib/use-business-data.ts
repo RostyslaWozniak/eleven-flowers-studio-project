@@ -7,6 +7,7 @@ export function useBusinessData() {
     name: "ELEVEN MARIIA RASSYKHINA",
     address: "ul. Tomasza Nocznickiego 25/U12",
     city: "Warszawa",
+    country: "Polska",
     postalCode: "01-948",
     taxId: "5243016535",
     siteUrl: "eleven-studio.pl",
