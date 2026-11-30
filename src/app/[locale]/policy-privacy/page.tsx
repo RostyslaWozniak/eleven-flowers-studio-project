@@ -1,5 +1,5 @@
 import { MaxWidthWrapper } from "@/components/max-width-wrapper";
-import { useBusinessData } from "@/data/lib/use-business-data";
+import { businessData } from "@/data/business-data";
 import { validateLang } from "@/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Markdown from "react-markdown";
@@ -18,7 +18,7 @@ export default async function PrivacyPolicyPage({
     namespace: "",
     locale: lang,
   });
-  const businessData = useBusinessData();
+
   return (
     <section className="bg-gradient-to-b from-card to-transparent">
       <MaxWidthWrapper className="max-w-[1000px] py-16">

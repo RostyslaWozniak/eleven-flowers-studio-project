@@ -7,11 +7,11 @@ import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { useBusinessData } from "@/data/lib/use-business-data";
+import { businessData } from "@/data/business-data";
 
 export function ContactSection({ className }: { className?: string }) {
   const t = useTranslations("home.contact");
-  const businessData = useBusinessData();
+
   const contactData = [
     {
       id: 1,

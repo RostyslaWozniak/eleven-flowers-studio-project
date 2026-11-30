@@ -6,15 +6,14 @@ import { Separator } from "../ui/separator";
 import { useTranslations } from "next-intl";
 import { SubscribeForm } from "./subscribe-form";
 import { Link } from "@/i18n/routing";
-import { useBusinessData } from "@/data/lib/use-business-data";
 import { MailIcon, PhoneIcon } from "lucide-react";
+import { businessData } from "@/data/business-data";
 
 export function Footer() {
   const t = useTranslations("footer");
 
   const tNav = useTranslations("navigation");
 
-  const bussinessData = useBusinessData();
   return (
     <footer className="relative bg-card">
       <MaxWidthWrapper className="max-w-[1600px]">
@@ -82,23 +81,23 @@ export function Footer() {
               <li>
                 <Link
                   target="_blank"
-                  href={`mailto:${bussinessData.email.contact}`}
+                  href={`mailto:${businessData.email.contact}`}
                   className="flex items-center gap-2 hover:text-primary hover:underline"
                 >
                   <MailIcon className="text-primary" />
                   <p className="hover:text-primary">
-                    {bussinessData.email.contact}
+                    {businessData.email.contact}
                   </p>
                 </Link>
               </li>
               <li>
                 <Link
                   target="_blank"
-                  href={`tel:${bussinessData.phone.replaceAll(" ", "")}`}
+                  href={`tel:${businessData.phone.replaceAll(" ", "")}`}
                   className="flex items-center gap-2 hover:underline"
                 >
                   <PhoneIcon className="text-primary" />
-                  <p className="hover:text-primary">{bussinessData.phone}</p>
+                  <p className="hover:text-primary">{businessData.phone}</p>
                 </Link>
               </li>
             </ul>
@@ -108,13 +107,13 @@ export function Footer() {
               {t("company_data.title")}
             </h4>
             <address className="space-y-1 text-sm not-italic">
-              <p>{bussinessData.name}</p>
-              <p className="">{bussinessData.address} </p>
+              <p>{businessData.name}</p>
+              <p className="">{businessData.address} </p>
               <p className="">
-                {bussinessData.postalCode} {bussinessData.city}
+                {businessData.postalCode} {businessData.city}
               </p>
               <p>
-                {t("company_data.tax_id")}: {bussinessData.taxId}
+                {t("company_data.tax_id")}: {businessData.taxId}
               </p>
             </address>
           </div>
